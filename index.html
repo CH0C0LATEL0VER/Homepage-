@@ -2,33 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <style>
-    html, body, iframe {
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+    html, body {
       width: 100%;
-      height: 100%;
-      border: 0;
+      height: 100dvh;
       overflow: hidden;
       background: #000;
+      position: fixed;
+      inset: 0;
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 56.25vw;
+      min-height: 100dvh;
+      min-width: 177.78dvh;
+      transform: translate(-50%, -50%);
+      border: 0;
+      pointer-events: none;
+    }
+    .lock-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: transparent;
+      pointer-events: auto;
     }
   </style>
 </head>
 <body>
-  <iframe
-    id="yt-player"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen
-  ></iframe>
+  <div class="video-wrap">
+    <iframe
+      id="yt-player"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+    <div class="lock-layer" aria-hidden="true"></div>
+  </div>
 
   <script>
     const videoId = "b0-IkxXyhmY";
     const minSeconds = 300;   // Skip first 5 minutes
-    const maxSeconds = 12600; // Stop ~5.5 minutes before 03:35:37 end
+    const maxSeconds = 12037; // Stay ~15 minutes before 03:35:37 end
     const randomStart = Math.floor(Math.random() * (maxSeconds - minSeconds + 1)) + minSeconds;
 
     document.getElementById("yt-player").src =
-      `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&playsinline=1&start=${randomStart}`;
+      `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&playsinline=1&controls=0&modestbranding=1&rel=0&start=${randomStart}`;
   </script>
 </body>
 </html>
